@@ -17,6 +17,9 @@ public class MeshGanerator : MonoBehaviour
 
     public void GanerateMesh()
     {
+        if(length <= 0 || thickness <= 0 || width <= 0)
+            return;
+
         Vector3 offset = new Vector3(-length / 2, -thickness / 2, -width / 2);
         int cutNum = (int)length;
         int faceNum = (cutNum + 1) * 4 + 2;
@@ -91,7 +94,7 @@ public class MeshGanerator : MonoBehaviour
 
         for(int i = 0; i < 6; i++)
         {
-            triangles[i] = capTris[i];
+            triangles[i] = capTris[5 - i];
         }
         for(int i = 0; i < 6; i++)
         {
